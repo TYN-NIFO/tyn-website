@@ -21,10 +21,10 @@ type ClientLogo = {
 };
 
 const ROW_HEIGHT = 64; // every logo's artwork is vertically centred in this height
-const LOGO_GAP = 40; // visible space between neighbouring logos (px)
+const LOGO_GAP = 36; // visible space between neighbouring logos (px)
 
 
-// Two static rows (7 + 6). TVS and Godrej Properties sit at the centre of the bottom row;
+// Two static rows (7 + 7). TVS and Godrej Properties sit at the centre of the bottom row;
 // Godrej Capital is in the top row, so the two Godrej logos are never side by side.
 // Sizes are tuned optically (not just by area): wide thin wordmarks get more width,
 // dense/bold or squarish marks (Godrej, TVS, TATA) get less so everything reads the same size.
@@ -40,10 +40,11 @@ const logoRows: ClientLogo[][] = [
   ],
   [
     { src: "/assets/client logos/kissflow logo.png", alt: "Kissflow", nw: 600, nh: 108, bbox: [1, 597, 6, 99], fit: [189, 34] },
-    { src: "/assets/client logos/spark beyond logo.png", alt: "SparkBeyond", nw: 442, nh: 72, bbox: [6, 439, 6, 67], fit: [240, 39] },
+    { src: "/assets/client logos/spark beyond logo.png", alt: "SparkBeyond", nw: 442, nh: 72, bbox: [6, 439, 6, 67], fit: [232, 38] },
+    { src: "/assets/client logos/Voltas_logo.svg", alt: "Voltas", nw: 1088, nh: 200, bbox: [0, 1087, 0, 199], fit: [128, 24] },
     { src: "/assets/client logos/tvs logo.png", alt: "TVS", nw: 1531, nh: 1403, bbox: [13, 1490, 42, 1365], fit: [63, 58] },
     { src: "/assets/client logos/Godrej Properties Black.png", alt: "Godrej Properties", nw: 3392, nh: 694, bbox: [0, 3391, 0, 693], fit: [144, 30] },
-    { src: "/assets/client logos/CoreStack logo.png", alt: "CoreStack", nw: 1925, nh: 307, bbox: [14, 1912, 27, 285], fit: [203, 32] },
+    { src: "/assets/client logos/CoreStack logo.png", alt: "CoreStack", nw: 1925, nh: 307, bbox: [14, 1912, 27, 285], fit: [195, 31] },
     { src: "/assets/client logos/Pluralsight_Logo.png", alt: "Pluralsight", nw: 1280, nh: 278, bbox: [5, 1274, 5, 272], fit: [163, 36] },
   ],
 ];
@@ -71,6 +72,7 @@ const LogoItem = ({ logo }: { logo: ClientLogo }) => {
         alt={logo.alt}
         width={Math.round(imgW)}
         height={Math.round(imgH)}
+        unoptimized={logo.src.endsWith(".svg")}
         className="absolute max-w-none transition-transform duration-300 hover:scale-105"
         style={{
           width: imgW,
@@ -96,7 +98,7 @@ export const ClientLogosCarousel = () => {
           {logoRows.map((row, rowIndex) => (
             <div
               key={rowIndex}
-              className="flex flex-wrap lg:flex-nowrap lg:max-xl:[zoom:0.85] items-center justify-center gap-y-10"
+              className="flex flex-wrap lg:flex-nowrap lg:max-[1279px]:[zoom:0.68] xl:max-[1439px]:[zoom:0.85] items-center justify-center gap-y-10"
               style={{ columnGap: LOGO_GAP }}
             >
               {row.map((logo) => (
