@@ -41,7 +41,7 @@ const logoRows: ClientLogo[][] = [
   [
     { src: "/assets/client logos/kissflow logo.png", alt: "Kissflow", nw: 600, nh: 108, bbox: [1, 597, 6, 99], fit: [189, 34] },
     { src: "/assets/client logos/spark beyond logo.png", alt: "SparkBeyond", nw: 442, nh: 72, bbox: [6, 439, 6, 67], fit: [232, 38] },
-    { src: "/assets/client logos/Voltas_logo.svg", alt: "Voltas", nw: 1088, nh: 200, bbox: [0, 1087, 0, 199], fit: [128, 24] },
+    { src: "/assets/client logos/Voltas_logo.svg", alt: "Voltas", nw: 1088, nh: 200, bbox: [0, 1087, 0, 199], fit: [118, 21.7] },
     { src: "/assets/client logos/tvs logo.png", alt: "TVS", nw: 1531, nh: 1403, bbox: [13, 1490, 42, 1365], fit: [63, 58] },
     { src: "/assets/client logos/Godrej Properties Black.png", alt: "Godrej Properties", nw: 3392, nh: 694, bbox: [0, 3391, 0, 693], fit: [144, 30] },
     { src: "/assets/client logos/CoreStack logo.png", alt: "CoreStack", nw: 1925, nh: 307, bbox: [14, 1912, 27, 285], fit: [195, 31] },
